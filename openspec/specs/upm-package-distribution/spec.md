@@ -96,13 +96,13 @@ Reusable runtime and deterministic package-test content SHALL reside in `com.uid
 - **WHEN** the sibling Sample project opens after migration
 - **THEN** its scenes, prefabs, art, drivers, and PlayMode tests retain valid serialized references
 
-### Requirement: Minimal clean TMP resources
-The package SHALL provide the TMP resources required by its documented runtime and clean-test contract without redundantly shipping sample-only content or standard TMP implementation assets supplied by `com.unity.textmeshpro`.
+### Requirement: Consumer-owned TMP resources
+The runtime package SHALL use the consuming project's TMP settings and font resources without installing standard TMP assets or conflicting GUIDs. The sibling Sample SHALL track the TMP essentials required by its clean-test contract under its own Assets directory.
 
 #### Scenario: Clean TMP test setup works
-- **WHEN** TMP package tests or supported Sample scenes run in a clean checkout
+- **WHEN** TMP package tests or supported Sample scenes run in a clean Sample checkout
 - **THEN** required settings, font, material, atlas, and custom renderer shader resources are available without a manual editor import step
 
 #### Scenario: TMP asset inventory is justified
-- **WHEN** package asset validation examines bundled TMP files
-- **THEN** each retained file is referenced by serialized package content, runtime lookup, documentation/license obligation, or a clean-test requirement
+- **WHEN** package asset validation examines TMP files
+- **THEN** standard TMP essentials belong to the Sample rather than the installed runtime package and retain valid metadata and serialized references

@@ -87,16 +87,16 @@ $requiredFiles = @(
     (Join-Path $packageRoot "Third Party Notices.md.meta"),
     (Join-Path $packageRoot "Runtime/Shaders/UIE-AtlasBlit.shader"),
     (Join-Path $packageRoot "Runtime/Shaders/UIE-TMP-SDF.shader"),
-    (Join-Path $packageRoot "Runtime/TextMesh Pro/Resources/TMP Settings.asset"),
-    (Join-Path $packageRoot "Runtime/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset"),
-    (Join-Path $packageRoot "Runtime/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset"),
-    (Join-Path $packageRoot "Runtime/TextMesh Pro/Resources/Style Sheets/Default Style Sheet.asset"),
-    (Join-Path $packageRoot "Runtime/TextMesh Pro/Resources/Sprite Assets/EmojiOne.asset"),
-    (Join-Path $packageRoot "Runtime/TextMesh Pro/Sprites/EmojiOne.png"),
-    (Join-Path $packageRoot "Runtime/TextMesh Pro/Fonts/LiberationSans.ttf"),
-    (Join-Path $packageRoot "Runtime/TextMesh Pro/Shaders/TMP_SDF.shader"),
-    (Join-Path $packageRoot "Runtime/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader"),
-    (Join-Path $packageRoot "Runtime/TextMesh Pro/Shaders/TMP_Sprite.shader"),
+    (Join-Path $sampleRoot "Assets/TextMesh Pro/Resources/TMP Settings.asset"),
+    (Join-Path $sampleRoot "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset"),
+    (Join-Path $sampleRoot "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset"),
+    (Join-Path $sampleRoot "Assets/TextMesh Pro/Resources/Style Sheets/Default Style Sheet.asset"),
+    (Join-Path $sampleRoot "Assets/TextMesh Pro/Resources/Sprite Assets/EmojiOne.asset"),
+    (Join-Path $sampleRoot "Assets/TextMesh Pro/Sprites/EmojiOne.png"),
+    (Join-Path $sampleRoot "Assets/TextMesh Pro/Fonts/LiberationSans.ttf"),
+    (Join-Path $sampleRoot "Assets/TextMesh Pro/Shaders/TMP_SDF.shader"),
+    (Join-Path $sampleRoot "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader"),
+    (Join-Path $sampleRoot "Assets/TextMesh Pro/Shaders/TMP_Sprite.shader"),
     (Join-Path $sampleRoot "Assets/Art/Material/LiberationSans SDF - Outline.mat"),
     (Join-Path $sampleRoot "Assets/Art/Material/LiberationSans SDF - Outline2.mat"),
     (Join-Path $RepositoryRoot "Documentation~/README.md"),
@@ -224,6 +224,9 @@ $missingAsmdefs = @($requiredAsmdefs | Where-Object { $_ -notin $asmdefs.name })
 Add-Check "required-asmdefs" ($missingAsmdefs.Count -eq 0) ($missingAsmdefs -join ", ")
 
 $runtimeRoot = Join-Path $packageRoot "Runtime"
+Add-Check "package-does-not-install-global-tmp-resources" `
+    (-not (Test-Path -LiteralPath (Join-Path $runtimeRoot "TextMesh Pro"))) `
+    "TMP settings and demo assets belong to HUDRenderTestSample/Assets/TextMesh Pro; consumers own their TMP resources."
 $runtimeAsmdefs = @($asmdefs | Where-Object {
     $_.path.StartsWith($runtimeRoot, [System.StringComparison]::OrdinalIgnoreCase) -or $_.name -eq "HOT"
 })

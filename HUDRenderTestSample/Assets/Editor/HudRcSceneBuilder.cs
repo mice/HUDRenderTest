@@ -272,7 +272,7 @@ public static class HudRcSceneBuilder
         string[] paths = {
             "Assets/Art/Atlas/Main/01_0040.png", "Assets/Art/Atlas/Login/02_0041.png",
             "Assets/Art/Atlas/IconCtrl/02_11.png",
-            "Packages/com.uidatarender/Runtime/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset",
+            "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset",
             "Packages/com.uidatarender/Runtime/Shaders/UIE-TMP-SDF.shader"
         };
         runner.repositorySprites = new Sprite[3];
