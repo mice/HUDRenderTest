@@ -55,6 +55,11 @@ public class UIText : Text, IUITextDrawTarget
         }
     }
 
+    internal void PopulateCacheMesh(VertexHelper vertices)
+    {
+        base.OnPopulateMesh(vertices);
+    }
+
     protected override void OnPopulateMesh(VertexHelper toFill)
     {
         base.OnPopulateMesh(toFill);

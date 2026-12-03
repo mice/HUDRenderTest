@@ -26,11 +26,15 @@
 
 按原绘制顺序采集与预检，复用已有顶点和纹理槽协议，在原 Canvas 内提交专用输出。该输出保持在缓存根节点下并继承其 `CanvasGroup.alpha`。由原 Canvas 层级应用一次 Alpha，缓存顶点与材质保留源图元自己的颜色和 Alpha。保持子树内以及外部透明图元的前后关系。使用实际帧捕获确认 CanvasRenderer 提交仍能传递纹理槽与文字标记。
 
+图片与普通文字复用各自的 UGUI 顶点生成和网格效果。TMP 保留源 SDF 几何和缩放数据，由 Canvas 材质执行相同的字形采样和 Alpha 混合。Canvas 提交使用 `TEXCOORD2` 传递原有图片槽编号和文字标记，纹理仍由 `MaterialBinder` 绑定。稳定帧只预检资格和输入。
+
 ### 原子切换与缓存失效
 
 只在完整缓存可提交时抑制原绘制，保留原 Graphic 的启用、布局与交互设置。关闭、禁用、销毁或出现不兼容输入时，清除缓存输出并恢复原绘制。诊断提供 `Off`、`Cached`、`Fallback`，回退时记录原因和首个阻塞对象（如适用）。组件管理自己的输出、Mesh 和材质实例。
 
 几何或绑定的有效输入改变后，在下一次可见提交前发布完整结果或回退。跟踪内容、布局、顺序、启用状态、Sprite、字体图集及影响资格的组件。无原生通知的外部资源原地变更由调用方显式失效。采集过程中图集变化时，恢复原 UGUI 并在输入稳定后重试。稳定帧复用已发布的 Mesh 和绑定。
+
+调用 `UICacheAsMesh.Invalidate()` 可通知未触发 UGUI 或资源变更事件的原地修改。
 
 ## Risks / Trade-offs
 
@@ -41,3 +45,9 @@
 ## Migration Plan
 
 现有 prefab 保持原样。需要验证的展示子树在根节点挂载组件并显式开启。关闭开关即可恢复原 UGUI。
+
+## Editor 验收夹具
+
+在原 `HUDRenderTestSample` 中运行 PlayMode 的 `TestUICacheAsMesh`。夹具在运行时创建独立的 Screen Space - Camera Canvas、正交相机和 256 × 160 的 ARGB32 RenderTexture。相机关闭 HDR 和 MSAA，使用固定背景和独立的图层。两个八槽用例都使用相同的七张测试纹理、四种图片模式、网格效果及前后透明图元，分别使用 LegacyRuntime 和 Sample 默认 LiberationSans SDF。缓存关闭时先捕获 Alpha 为 1、0.5、0、1 的基准帧，再持续开启缓存重放这四个状态。对照同时验证基准确实包含子树和文字像素。
+
+稳定帧用例通过 `UIData.CacheAsMesh.Capture`、`UIData.CacheAsMesh.Merge` 和 `UIData.CacheAsMesh.MeshUpload` 的 Profiler 标记验证。显式失效先提供正向对照，随后测量三个稳定帧。
