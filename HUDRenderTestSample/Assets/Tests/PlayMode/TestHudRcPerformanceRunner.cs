@@ -21,7 +21,7 @@ public class TestHudRcPerformanceRunner
             AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Atlas/Login/02_0041.png"),
             AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Atlas/IconCtrl/02_11.png") };
         runner.repositoryFont = AssetDatabase.LoadAssetAtPath<TMPro.TMP_FontAsset>(
-            "Packages/com.uidatarender/Runtime/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset");
+            "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset");
 #else
         Assert.Ignore("Fixture references are loaded from repository assets in Editor PlayMode.");
 #endif

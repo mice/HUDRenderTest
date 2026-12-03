@@ -4,7 +4,7 @@
 
 ## Layout
 
-- `Runtime/`: runtime assemblies, UIE shaders, TMP resources, and managed-task support code.
+- `Runtime/`: runtime assemblies, UIE shaders, and managed-task support code.
 - `Tests/EditMode/`: deterministic package tests.
 - `Documentation~/`: package design and test-governance records.
 - `Third Party Notices.md`: notices for bundled font and sprite resources.
@@ -21,7 +21,11 @@ An actual stock/custom Mi 10 comparison accepted eight runs and 72,048 frames of
 
 A compatible public `VertexHelper.CopyIndices` instance method, such as the repository Sample's custom UGUI, takes precedence over the extension and retains the direct-copy path. Calling `VertexHelperUtils.CopyIndices(helper, ...)` explicitly always exercises the stock fallback. `VertexHelperUtils.ReleaseIndexScratch()` releases fallback storage; the next call recreates it. Editor reload/exit and runtime subsystem reset/application quit also release it, using deferred Mesh destruction while playing.
 
-The package retains the TMP settings, default font/fallback chain, atlas, sprite resource, line-breaking data, and shaders required by clean-install runtime and test behavior. Sample-only TMP material presets belong to `HUDRenderTestSample`.
+Consuming projects own their TMP settings, fonts, atlases and standard TMP assets. The package does not install a global TMP Settings resource or duplicate standard TMP GUIDs. The sibling Sample includes its required TMP essentials under `HUDRenderTestSample/Assets/TextMesh Pro`, preserving the original GUIDs and scene references without a manual import. Custom UIE renderer shaders remain in this package.
+
+## Git dependency for the MT client
+
+Use `https://github.com/mice/HUDRenderTest.git?path=/com.uidatarender#mt-client-hud-0.1.2` for a fixed integration snapshot. This tag records the consumer packaging correction; it is not the formal `v0.1.2` release or an RC acceptance claim. Runtime C# and custom shaders are unchanged from `7e658978453deaee1939c14071b27c61ffbdee66`.
 
 ## Validation
 
