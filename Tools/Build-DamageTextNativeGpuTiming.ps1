@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$OutputDirectory,
-    [string]$UnityEditorDirectory = 'C:/Program Files/Unity/Hub/Editor/2022.3.53f1/Editor'
+    [string]$UnityEditorDirectory = 'C:/Program Files/Unity/Hub/Editor/2022.3.62f1/Editor'
 )
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest

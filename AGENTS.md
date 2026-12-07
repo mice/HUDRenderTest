@@ -1,7 +1,7 @@
 # Repository Guidelines
 
 ## Project Structure & Module Organization
-This is a Unity `2022.3.53f1` UPM repository. Reusable runtime source, shaders, and support code live under `com.uidatarender/Runtime`; deterministic package tests live under `com.uidatarender/Tests/EditMode`. The sibling `HUDRenderTestSample` project owns scenes, prefabs, art, sample/performance drivers under `Assets/Scripts/HOT`, editor helpers, and PlayMode tests under `Assets/Tests/PlayMode`. Package governance records live under `com.uidatarender/Documentation~/Testing/Unit`; Sample records and historical repository documentation live under the root `Documentation~`. Treat `Library`, `Temp`, `Logs`, `obj`, `CodeCoverage`, `TestResults`, and generated `.csproj` files as Unity/tool output.
+This is a Unity `2022.3.62f1` UPM repository. Reusable runtime source, shaders, and support code live under `com.uidatarender/Runtime`; deterministic package tests live under `com.uidatarender/Tests/EditMode`. The sibling `HUDRenderTestSample` project owns scenes, prefabs, art, sample/performance drivers under `Assets/Scripts/HOT`, editor helpers, and PlayMode tests under `Assets/Tests/PlayMode`. Package governance records live under `com.uidatarender/Documentation~/Testing/Unit`; Sample records and historical repository documentation live under the root `Documentation~`. Treat `Library`, `Temp`, `Logs`, `obj`, `CodeCoverage`, `TestResults`, and generated `.csproj` files as Unity/tool output.
 
 ## Build, Test, and Development Commands
 - `.\Tools\Invoke-LocalValidation.ps1`: runs EditMode and PlayMode Unity tests for this repo.

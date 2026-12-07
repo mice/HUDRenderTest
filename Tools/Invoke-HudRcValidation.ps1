@@ -5,7 +5,7 @@ param(
     [int]$SampleFrames = 600,
     [int]$WarmupFrames = 60,
     [switch]$UseSlim,
-    [string]$UnityExe = 'C:\Program Files\Unity\Hub\Editor\2022.3.53f1\Editor\Unity.exe',
+    [string]$UnityExe = 'C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Unity.exe',
     [int]$TimeoutSeconds = 300
 )
 

@@ -3,7 +3,7 @@ param(
     [ValidateSet('Build','Install')][string]$Action = 'Build',
     [string]$Device = '791d02af',
     [string]$ApkPath = 'Builds/HudRc/Xiaomi10/HUDRenderTest.apk',
-    [string]$UnityExe = 'C:\Program Files\Unity\Hub\Editor\2022.3.53f1\Editor\Unity.exe',
+    [string]$UnityExe = 'C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Unity.exe',
     [string]$Adb = 'adb',
     [string]$ProjectPath = '',
     [string]$ApplicationId = '',

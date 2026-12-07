@@ -2,12 +2,12 @@
 
 ## Build, test, and lint
 
-This repository contains the `com.uidatarender` Unity package and its Unity `2022.3.53f1` sample project (see `HUDRenderTestSample/ProjectSettings/ProjectVersion.txt`).
+This repository contains the `com.uidatarender` Unity package and its Unity `2022.3.62f1` sample project (see `HUDRenderTestSample/ProjectSettings/ProjectVersion.txt`).
 
 ### Build (player)
 
 ```powershell
-"C:\Program Files\Unity\Hub\Editor\2022.3.53f1\Editor\Unity.exe" -batchmode -quit -nographics -projectPath "D:\ProjCommon\HUDRenderTest\HUDRenderTestSample" -buildWindows64Player "Build\HUDRenderTest.exe"
+"C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Unity.exe" -batchmode -quit -nographics -projectPath "D:\ProjCommon\HUDRenderTest\HUDRenderTestSample" -buildWindows64Player "Build\HUDRenderTest.exe"
 ```
 
 ### Tests (EditMode, NUnit via Unity Test Runner)
@@ -15,13 +15,13 @@ This repository contains the `com.uidatarender` Unity package and its Unity `202
 Run repository-owned EditMode tests:
 
 ```powershell
-"C:\Program Files\Unity\Hub\Editor\2022.3.53f1\Editor\Unity.exe" -batchmode -nographics -projectPath "D:\ProjCommon\HUDRenderTest\HUDRenderTestSample" -runTests -testPlatform EditMode -assemblyNames "Tests" -testResults "Logs\EditModeRepoTests.xml"
+"C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Unity.exe" -batchmode -nographics -projectPath "D:\ProjCommon\HUDRenderTest\HUDRenderTestSample" -runTests -testPlatform EditMode -assemblyNames "Tests" -testResults "Logs\EditModeRepoTests.xml"
 ```
 
 Run repository-owned PlayMode tests:
 
 ```powershell
-"C:\Program Files\Unity\Hub\Editor\2022.3.53f1\Editor\Unity.exe" -batchmode -nographics -projectPath "D:\ProjCommon\HUDRenderTest\HUDRenderTestSample" -runTests -testPlatform PlayMode -assemblyNames "Tests.PlayMode" -testResults "Logs\PlayMode_TestsPlayMode.xml"
+"C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Unity.exe" -batchmode -nographics -projectPath "D:\ProjCommon\HUDRenderTest\HUDRenderTestSample" -runTests -testPlatform PlayMode -assemblyNames "Tests.PlayMode" -testResults "Logs\PlayMode_TestsPlayMode.xml"
 ```
 
 Run the local validation bundle (current working tree, no GitHub Actions license secrets required):
@@ -36,7 +36,7 @@ Run the local validation bundle (current working tree, no GitHub Actions license
 Run a single test:
 
 ```powershell
-"C:\Program Files\Unity\Hub\Editor\2022.3.53f1\Editor\Unity.exe" -batchmode -nographics -projectPath "D:\ProjCommon\HUDRenderTest\HUDRenderTestSample" -runTests -testPlatform EditMode -assemblyNames "Tests" -testFilter "TestUIGeometry.TestUIGeometryAlloc46" -testResults "Logs\SingleTest.xml"
+"C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Unity.exe" -batchmode -nographics -projectPath "D:\ProjCommon\HUDRenderTest\HUDRenderTestSample" -runTests -testPlatform EditMode -assemblyNames "Tests" -testFilter "TestUIGeometry.TestUIGeometryAlloc46" -testResults "Logs\SingleTest.xml"
 ```
 
 Do not add `-quit` when running Unity Test Runner commands in this repository; it can exit before the XML results are written.
