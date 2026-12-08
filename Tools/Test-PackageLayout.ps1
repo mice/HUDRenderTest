@@ -198,7 +198,7 @@ if ($missingFiles.Count -eq 0) {
 
     $versionLine = Select-String -LiteralPath $projectVersionPath -Pattern '^m_EditorVersion:\s*(?<version>\S+)' | Select-Object -First 1
     $unityVersion = if ($null -ne $versionLine) { $versionLine.Matches[0].Groups["version"].Value } else { "" }
-    Add-Check "sample-unity-version" ($unityVersion -eq "2022.3.53f1") $unityVersion
+    Add-Check "sample-unity-version" ($unityVersion -eq "2022.3.62f1") $unityVersion
 }
 
 $asmdefFiles = @(

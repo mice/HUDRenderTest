@@ -9,11 +9,13 @@
 - `Documentation~/`: repository and Sample documentation, including PlayMode governance records and historical single-project notes.
 - `Tools/`: repository validation and governance scripts.
 
-Open `HUDRenderTestSample/` with Unity 2022.3.53f1. Its manifest links `com.uidatarender` with `file:../../com.uidatarender`; all other package dependencies resolve from their declared Unity sources.
+Open `HUDRenderTestSample/` with Unity 2022.3.62f1. Its manifest links `com.uidatarender` with `file:../../com.uidatarender`; all other package dependencies resolve from their declared Unity sources.
 
 For damage text, open `Assets/Scenes/Scene_DamageTextPlayback.unity` in the Sample. The [usage contract](com.uidatarender/Documentation~/DamageTextPlayback.md) covers the three clips, controls, resource ownership and validation scope.
 
 For A/B and FP16 experiments, open `Assets/Scenes/Scene_DamageTextComparison.unity`. The [comparison guide](com.uidatarender/Documentation~/DamageTextRendererComparison.md) describes visual inspection, fixed/realtime sampling, raw exports and analysis. Mi 10/device performance acceptance is deferred.
+
+For Cache As Mesh, open `Assets/Scenes/Scene_CacheAsMeshPreview.unity` and enter Play Mode. The left side uses legacy text and the right side uses TMP. Toggle **Cache As Mesh** on either cache root to compare its output.
 
 ## Validation
 

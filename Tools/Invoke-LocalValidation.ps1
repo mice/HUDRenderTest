@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$UnityExe = "C:\Program Files\Unity\Hub\Editor\2022.3.53f1\Editor\Unity.exe",
+    [string]$UnityExe = "C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Unity.exe",
     [string]$ProjectPath = (Resolve-Path (Join-Path $PSScriptRoot "..\HUDRenderTestSample")).Path,
     [switch]$SkipEditMode,
     [switch]$SkipPlayMode,

@@ -249,6 +249,11 @@ public class UIImage :Image,IUIDrawTarget
             lastGenerationStageTimings.SimpleSpriteDataMs += BuildMeshDiagnostics.Milliseconds(System.Diagnostics.Stopwatch.GetTimestamp() - cacheStart);
     }
 
+    internal void PopulateCacheMesh(VertexHelper vertices)
+    {
+        base.OnPopulateMesh(vertices);
+    }
+
     protected override void OnPopulateMesh(VertexHelper toFill)
     {
         using (BasePopulateMarker.Auto())

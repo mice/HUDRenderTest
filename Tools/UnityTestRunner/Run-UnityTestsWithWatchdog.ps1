@@ -1,7 +1,7 @@
 param(
     [string]$ProjectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path,
     [string]$SampleProjectRelativePath = "HUDRenderTestSample",
-    [string]$UnityPath = "C:\Program Files\Unity\Hub\Editor\2022.3.53f1\Editor\Unity.exe",
+    [string]$UnityPath = "C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Unity.exe",
     [ValidateSet("EditMode", "PlayMode", "Both")]
     [string]$TestPlatform = "EditMode",
     [string]$EditModeAssemblies = "Tests",
